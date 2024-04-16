@@ -1,0 +1,33 @@
+version: '3'
+
+services:
+  php:
+    build:
+      dockerfile: app/Dockerfile
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "8000:80" # Port pour accéder à l'API Symfony
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: /Dockerfile
+    volumes:
+      - ./frontend:/src
+    ports:
+      - "3000:3000" # Port pour accéder à l'application React
+    depends_on:
+      - php
+
+  database:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: db_user
+      POSTGRES_PASSWORD: db_password
+      POSTGRES_DB: db_name
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
