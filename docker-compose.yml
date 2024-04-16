@@ -1,4 +1,4 @@
-version: '3'
+version: "3"
 
 services:
   php:
@@ -21,13 +21,15 @@ services:
       - php
 
   database:
-    image: postgres:latest
+    image: mysql:latest
     environment:
-      POSTGRES_USER: db_user
-      POSTGRES_PASSWORD: db_password
-      POSTGRES_DB: db_name
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+      MYSQL_DATABASE: database
+    ports:
+      - "3306:3306"
     volumes:
-      - pgdata:/var/lib/postgresql/data
-
+      - mysqldata:/var/lib/mysql
 volumes:
-  pgdata:
+  mysqldata:
