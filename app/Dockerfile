@@ -1,6 +1,6 @@
-FROM php:8.0-apache
+FROM php:8.1-apache
 
-# Installer les dépendances nécessaires pour Symfony
+# Install necessary dependencies for Symfony
 RUN apt-get update \
     && apt-get install -y \
     libpq-dev \
@@ -9,17 +9,26 @@ RUN apt-get update \
     git \
     && docker-php-ext-install pdo pdo_pgsql
 
-# Activer les modules Apache nécessaires pour Symfony
+# Install Composer
+RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
+# Install Symfony CLI
+RUN curl -sS https://get.symfony.com/cli/installer | bash -s -- --install-dir=/usr/local/bin
+
+# Enable necessary Apache modules for Symfony
 RUN a2enmod rewrite
 
-# Définir le répertoire de travail
+# Set the working directory
 WORKDIR /var/www/html
 
-# Copier le code source Symfony dans le conteneur
+# Copy the Symfony source code into the container
 COPY app/ .
 
-# Exposer le port 80 d'Apache
+# Install PHP dependencies with Composer
+RUN composer install
+
+# Expose Apache's port 80
 EXPOSE 80
 
-# Commande par défaut pour démarrer Apache
+# Default command to start Apache
 CMD ["apache2-foreground"]
