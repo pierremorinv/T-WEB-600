@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@mui/icons-material": "^5.15.15",
+    "react-bootstrap": "^2.10.2"
+  }
+}
