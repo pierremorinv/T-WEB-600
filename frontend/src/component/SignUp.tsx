@@ -19,7 +19,7 @@ export default function SignUp() {
                                     <div className="col-12">
                                         <div className="col-12">
                                             <div className="form-floating mb-3">
-                                                <input type="email" className="form-control" name="email" id="email" placeholder="name@example.com" required />
+                                                <input type="email" className="form-control" name="signup[email]" id="email" placeholder="name@example.com" required />
                                                 <label htmlFor="email" className="form-label">Email</label>
                                             </div>
                                         </div>
@@ -27,7 +27,7 @@ export default function SignUp() {
                                     <div className="col-12">
                                         <div className="col-12">
                                             <div className="form-floating mb-3">
-                                                <input type="name" className="form-control" name="fname" id="fname" placeholder="Olivier" required />
+                                                <input type="name" className="form-control" name="signup[fname]" id="fname" placeholder="Olivier" required />
                                                 <label htmlFor="name" className="form-label">First name</label>
                                             </div>
                                         </div>
@@ -35,20 +35,20 @@ export default function SignUp() {
                                     <div className="col-12">
                                         <div className="col-12">
                                             <div className="form-floating mb-3">
-                                                <input type="name" className="form-control" name="lname" id="lname" placeholder="Lemaitre" required />
+                                                <input type="name" className="form-control" name="signup[lname]" id="lname" placeholder="Lemaitre" required />
                                                 <label htmlFor="name" className="form-label">Last name</label>
                                             </div>
                                         </div>
                                     </div>
                                     <div className="col-12">
                                         <div className="form-floating mb-3">
-                                            <input type="password" className="form-control" name="password" id="password" value="" placeholder="Password" required />
+                                            <input type="password" className="form-control" name="signup[password]" id="password" value="" placeholder="Password" required />
                                             <label htmlFor="password" className="form-label">Password</label>
                                         </div>
                                     </div>
                                     <div className="col-12">
                                         <div className="form-floating mb-3">
-                                            <input type="password" className="form-control" name="password" id="Cpassword" value="" placeholder="Confirm your password" required />
+                                            <input type="password" className="form-control" name="signup[Cpassword]" id="Cpassword" value="" placeholder="Confirm your password" required />
                                             <label htmlFor="password" className="form-label">Confirm your password</label>
                                         </div>
                                         <div className="col-12">
