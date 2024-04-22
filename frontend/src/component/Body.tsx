@@ -1,10 +1,11 @@
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import '../assets/Body.css';
 
 export default function Body() {
     return (
-        <Container style={{ paddingRight: '5rem', marginBottom: '5rem' }}>
+        <Container className='cont' style={{ paddingRight: '5rem', marginBottom: '5rem' }}>
             <Row style={{ borderBottom: '1px solid #ccc', paddingTop: '4rem', paddingBottom: '4rem' }}>
                 <Col style={{ display: 'flex', justifyContent: 'center', flexDirection: 'column' }}>
                     <h1>
