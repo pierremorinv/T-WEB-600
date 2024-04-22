@@ -7,12 +7,12 @@ import '../assets/Cat.css';
 
 export default function Cat() {
     return (
-        <Container style={{ borderBottom: '1px solid #ccc', display: 'flex', justifyContent: 'center', paddingBottom: '4rem', marginTop: '1rem' }}>
+        <Container className='cont' style={{ borderBottom: '1px solid #ccc', display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
             <Row>
                 <Col >
-                    <Card style={{ width: '18rem', margin: '2rem', padding: '0%' }}>
+                    <Card className='card' style={{ width: '18rem', marginTop: '2rem', marginLeft: '2rem', marginRight: '2rem', marginBottom: '5,5rem', padding: '0%' }}>
                         <Card.Img style={{ marginTop: "0%" }} variant="top" src="../../public/cat.png" />
-                        <Card.Body className='card'>
+                        <Card.Body >
                             <Card.Title>Card Title</Card.Title>
                             <Card.Text style={{ display: 'none' }}>
                                 <p>
@@ -25,9 +25,9 @@ export default function Cat() {
                     </Card>
                 </Col>
                 <Col>
-                    <Card style={{ width: '18rem', margin: '2rem', padding: '0%' }}>
+                    <Card className='card' style={{ width: '18rem', marginTop: '2rem', marginLeft: '2rem', marginRight: '2rem', marginBottom: '5rem', padding: '0%' }}>
                         <Card.Img variant="top" src="../../public/cat.png" />
-                        <Card.Body className='card'>
+                        <Card.Body >
                             <Card.Title>Card Title</Card.Title>
                             <Card.Text style={{ display: 'none' }}>
                                 <p>
@@ -40,9 +40,9 @@ export default function Cat() {
                     </Card>
                 </Col>
                 <Col>
-                    <Card style={{ width: '18rem', margin: '2rem', padding: '0%' }}>
+                    <Card className='card' style={{ width: '18rem', marginTop: '2rem', marginLeft: '2rem', marginRight: '2rem', marginBottom: '5rem', padding: '0%' }}>
                         <Card.Img variant="top" src="../../public/cat.png" />
-                        <Card.Body className='card'>
+                        <Card.Body >
                             <Card.Title>Card Title</Card.Title>
                             <Card.Text style={{ display: 'none' }}>
                                 <p>
