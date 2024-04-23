@@ -9,6 +9,7 @@ import {
     FormControl,
     Button
 } from 'react-bootstrap';
+import { BiLogIn } from "react-icons/bi";
 
 export default function Header() {
     return (
@@ -16,7 +17,7 @@ export default function Header() {
             <Navbar style={{ backgroundColor: '#E6E6DD' }} expand={false}>
                 <Container fluid>
 
-                    <Navbar.Brand href="#">
+                    <Navbar.Brand href="/">
                         <Image src="../../public/logo.png" fluid className="img-fluid" style={{ maxWidth: '8rem' }} />
                     </Navbar.Brand>
                     <Navbar.Toggle aria-controls="offcanvasNavbar" />
@@ -26,11 +27,11 @@ export default function Header() {
                         placement="end"
                     >
                         <Offcanvas.Header closeButton>
-                            <Offcanvas.Title id="offcanvasNavbarLabel">Sidebar</Offcanvas.Title>
+                            <Offcanvas.Title id="offcanvasNavbarLabel">Menu</Offcanvas.Title>
                         </Offcanvas.Header>
                         <Offcanvas.Body>
                             <Nav className="justify-content-end flex-grow-1 pe-3">
-                                <Nav.Link href="#action1">Sidear Item1</Nav.Link>
+                                <Nav.Link href="login"> <BiLogIn />   Log In</Nav.Link>
                                 <Nav.Link href="#action2">Sidebar Item 2</Nav.Link>
                                 <NavDropdown title="Dropdown" id="offcanvasNavbarDropdown">
                                     <NavDropdown.Item href="#action3">Dropdown Item 1</NavDropdown.Item>

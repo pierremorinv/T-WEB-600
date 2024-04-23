@@ -1,9 +1,9 @@
-import './App.css'
+import './App.css';
 import Header from './component/Header'
-import Carrousel from './component/Carrousel'
-import Cat from './component/Cat'
-import Body from './component/Body'
-import Footer from './component/Footer'
+import LoginPage from './Page/LoginPage';
+import HomePage from './Page/HomePage';
+import SignUpPage from './Page/SignUpPage';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 
@@ -11,10 +11,15 @@ function App() {
   return (
     <>
       <Header />
-      <Carrousel />
-      <Cat />
-      <Body />
-      <Footer />
+      <div>
+        <Router>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/signup" element={<SignUpPage />} />
+          </Routes>
+        </Router>
+      </div>
     </>
   )
 }
