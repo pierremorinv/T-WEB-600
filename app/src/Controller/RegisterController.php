@@ -16,7 +16,6 @@ class UserController extends AbstractController
     public function register(Request $request, EntityManagerInterface $entityManager): Response
     {
         $data = json_decode($request->getContent(), true);
-
         $user = new User();
         $user->setFirstname($data['firstname']);
         $user->setLastname($data['lastname']);
