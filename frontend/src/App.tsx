@@ -1,11 +1,10 @@
-import './App.css';
-import Header from './component/Header'
-import LoginPage from './Page/LoginPage';
-import HomePage from './Page/HomePage';
-import SignUpPage from './Page/SignUpPage';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import 'bootstrap/dist/css/bootstrap.min.css';
-
+import "./App.css";
+import Header from "./component/Header";
+import LoginPage from "./Page/LoginPage";
+import HomePage from "./Page/HomePage";
+import SignUpPage from "./Page/SignUpPage";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 function App() {
   return (
@@ -21,7 +20,7 @@ function App() {
         </Router>
       </div>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
