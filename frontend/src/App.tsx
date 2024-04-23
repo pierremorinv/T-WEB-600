@@ -1,10 +1,12 @@
-import "./App.css";
-import Header from "./component/Header";
-import LoginPage from "./Page/LoginPage";
-import HomePage from "./Page/HomePage";
-import SignUpPage from "./Page/SignUpPage";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import "bootstrap/dist/css/bootstrap.min.css";
+import './App.css';
+import Header from './component/Header'
+import LoginPage from './Page/LoginPage';
+import HomePage from './Page/HomePage';
+import SignUpPage from './Page/SignUpPage';
+import PanierPage from './Page/PanierPage';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import 'bootstrap/dist/css/bootstrap.min.css';
+
 
 function App() {
   return (
@@ -16,6 +18,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignUpPage />} />
+            <Route path="/panier" element={<PanierPage />} />
           </Routes>
         </Router>
       </div>

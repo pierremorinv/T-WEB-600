@@ -10,6 +10,7 @@ import {
     Button
 } from 'react-bootstrap';
 import { BiLogIn } from "react-icons/bi";
+import { LuShoppingBasket } from "react-icons/lu";
 
 export default function Header() {
     return (
@@ -30,18 +31,6 @@ export default function Header() {
                             <Offcanvas.Title id="offcanvasNavbarLabel">Menu</Offcanvas.Title>
                         </Offcanvas.Header>
                         <Offcanvas.Body>
-                            <Nav className="justify-content-end flex-grow-1 pe-3">
-                                <Nav.Link href="login"> <BiLogIn />   Log In</Nav.Link>
-                                <Nav.Link href="#action2">Sidebar Item 2</Nav.Link>
-                                <NavDropdown title="Dropdown" id="offcanvasNavbarDropdown">
-                                    <NavDropdown.Item href="#action3">Dropdown Item 1</NavDropdown.Item>
-                                    <NavDropdown.Item href="#action4">Dropdown Item 2</NavDropdown.Item>
-                                    <NavDropdown.Divider />
-                                    <NavDropdown.Item href="#action5">
-                                        Divided Item
-                                    </NavDropdown.Item>
-                                </NavDropdown>
-                            </Nav>
                             <Form className="d-flex">
                                 <FormControl
                                     type="search"
@@ -51,6 +40,19 @@ export default function Header() {
                                 />
                                 <Button variant="outline-success">Search</Button>
                             </Form>
+                            <div style={{ height: '3rem' }} />
+                            <Nav className="justify-content-end flex-grow-1 pe-3">
+                                <Nav.Link href="login"> <BiLogIn />   Log In</Nav.Link>
+                                <Nav.Link href="panier"> <LuShoppingBasket />  Shopping cart</Nav.Link>
+                                <NavDropdown title="Dropdown" id="offcanvasNavbarDropdown">
+                                    <NavDropdown.Item href="#action3">Dropdown Item 1</NavDropdown.Item>
+                                    <NavDropdown.Item href="#action4">Dropdown Item 2</NavDropdown.Item>
+                                    <NavDropdown.Divider />
+                                    <NavDropdown.Item href="#action5">
+                                        Divided Item
+                                    </NavDropdown.Item>
+                                </NavDropdown>
+                            </Nav>
                         </Offcanvas.Body>
                     </Navbar.Offcanvas>
                 </Container>
