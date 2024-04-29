@@ -4,6 +4,7 @@ import LoginPage from './Page/LoginPage';
 import HomePage from './Page/HomePage';
 import SignUpPage from './Page/SignUpPage';
 import PanierPage from './Page/PanierPage';
+import ProduitPage from './Page/ProduitPage';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
@@ -19,6 +20,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignUpPage />} />
             <Route path="/panier" element={<PanierPage />} />
+            <Route path="/produit" element={<ProduitPage />} />
           </Routes>
         </Router>
       </div>
