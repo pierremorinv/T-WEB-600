@@ -1,7 +1,7 @@
 FROM php:8.1-apache
 
 # Install necessary dependencies for Symfony
-    RUN apt-get update \
+RUN apt-get update \
     && apt-get install -y \
     libpq-dev \
     zip \
@@ -22,6 +22,7 @@ WORKDIR /var/www/html
 
 # Copy the Symfony source code into the container
 COPY app/ .
+COPY app/vhost.conf /etc/apache2/sites-available/000-default.conf
 
 # Install PHP dependencies with Composer
 RUN composer install
