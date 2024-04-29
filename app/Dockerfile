@@ -14,6 +14,8 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 # Install Symfony CLI
 RUN curl -sS https://get.symfony.com/cli/installer | bash -s -- --install-dir=/usr/local/bin
 
+RUN php bin/console assets:install --symlink
+
 # Enable necessary Apache modules for Symfony
 RUN a2enmod rewrite
 

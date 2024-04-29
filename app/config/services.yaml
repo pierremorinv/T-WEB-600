@@ -22,6 +22,12 @@ services:
       - "../src/Entity/"
       - "../src/Kernel.php"
 
+<<<<<<< HEAD
   # add more service definitions when explicit configuration is needed
   # please note that last definitions always *replace* previous ones
 # config/services.yaml
+=======
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+>>>>>>> 6dea7c4448e71629ca6ebad381aabf47cd3dd13f

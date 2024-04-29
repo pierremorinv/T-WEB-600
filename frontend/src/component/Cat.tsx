@@ -20,7 +20,7 @@ export default function Cat() {
                                     bulk of the card's content.
                                 </p>
                             </Card.Text>
-                            <Button variant="primary">Go somewhere</Button>
+                            <Button variant="primary" href="produit">Go somewhere</Button>
                         </Card.Body>
                     </Card>
                 </Col>
