@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PiTrademarkThin } from "react-icons/pi";
+import { useNavigate } from "react-router-dom";
 
 export default function SignUp() {
   const [firstname, setFirstname] = useState("");
@@ -7,6 +8,7 @@ export default function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [login, setLogin] = useState("");
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -24,6 +26,7 @@ export default function SignUp() {
       if (response.ok) {
         const data = await response.json();
         console.log("User registered successfully", data);
+        navigate("/");
       } else {
         console.error("Error registering user, status:", response.status);
         const data = await response.json();
