@@ -15,7 +15,7 @@ class Cart
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\OneToMany(targetEntity: product::class, mappedBy: 'cart')]
+    #[ORM\OneToMany(targetEntity: product::class, mappedBy: 'Cart')]
     private Collection $products;
 
     public function __construct()
