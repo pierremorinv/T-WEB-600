@@ -6,23 +6,31 @@ export default function SignUp() {
   const [lastname, setLastname] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [login, setLogin] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log("submitted");
+    console.log({ login, firstname, lastname, email, password });
 
-    const response = await fetch("/api/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ firstname, lastname, email, password }),
-    });
-    if (response.ok) {
-      const data = await response.json();
-      console.log("User registered successfully", data);
-    } else {
-      console.error("Error registering user");
+    try {
+      const response = await fetch("http://localhost:8000/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ login, firstname, lastname, email, password }),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        console.log("User registered successfully", data);
+      } else {
+        console.error("Error registering user, status:", response.status);
+        const data = await response.json();
+        console.error("Response body:", data);
+      }
+    } catch (error) {
+      console.error("Fetch failed", error);
     }
   };
 
@@ -63,6 +71,25 @@ export default function SignUp() {
                         />
                         <label htmlFor="email" className="form-label">
                           Email
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-12">
+                    <div className="col-12">
+                      <div className="form-floating mb-3">
+                        <input
+                          type="name"
+                          className="form-control"
+                          name="signup[login]"
+                          id="login"
+                          placeholder="Login"
+                          value={login}
+                          onChange={(e) => setLogin(e.target.value)}
+                          required
+                        />
+                        <label htmlFor="name" className="form-label">
+                          Login
                         </label>
                       </div>
                     </div>

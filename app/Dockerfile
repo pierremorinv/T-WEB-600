@@ -29,7 +29,7 @@ COPY app/vhost.conf /etc/apache2/sites-available/000-default.conf
 # Install PHP dependencies with Composer
 RUN composer install
 
-RUN php bin/console assets:install --symlink
+# RUN php bin/console assets:install --symlink
 # Expose Apache's port 80
 EXPOSE 80
 
