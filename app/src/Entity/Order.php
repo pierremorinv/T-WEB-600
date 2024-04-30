@@ -3,10 +3,10 @@
 namespace App\Entity;
 
 use App\Repository\OrderRepository;
-use Doctrine\DBAL\Types\Types;
-use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: OrderRepository::class)]
 #[ORM\Table(name: '`order`')]
@@ -17,22 +17,12 @@ class Order
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?float $totalPrice = null;
+    #[ORM\ManyToOne(inversedBy: 'orders')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $user = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    private ?\DateTimeInterface $creationDate = null;
-
-    /**
-     * @ORM\ManyToMany(targetEntity="App\Entity\Product", inversedBy="orders")
-     */
-    private $products;
-
-    /**
-     * @ORM\ManyToOne(targetEntity="App\Entity\User", inversedBy="orders")
-     * @ORM\JoinColumn(nullable=false)
-     */
-    private $user;
+    #[ORM\ManyToMany(targetEntity: Product::class, mappedBy: 'orders')]
+    private Collection $products;
 
     public function __construct()
     {
@@ -44,65 +34,41 @@ class Order
         return $this->id;
     }
 
-    public function getTotalPrice(): ?float
+    public function getUser(): ?User
     {
-        return $this->totalPrice;
+        return $this->user;
     }
 
-    public function setTotalPrice(float $totalPrice): self
+    public function setUser(?User $user): static
     {
-        $this->totalPrice = $totalPrice;
-
-        return $this;
-    }
-
-    public function getCreationDate(): ?\DateTimeInterface
-    {
-        return $this->creationDate;
-    }
-
-    public function setCreationDate(\DateTimeInterface $creationDate): self
-    {
-        $this->creationDate = $creationDate;
+        $this->user = $user;
 
         return $this;
     }
 
     /**
-     * @return Collection|Product[]
+     * @return Collection<int, Product>
      */
     public function getProducts(): Collection
     {
         return $this->products;
     }
 
-    public function addProduct(Product $product): self
+    public function addProduct(Product $product): static
     {
         if (!$this->products->contains($product)) {
-            $this->products[] = $product;
+            $this->products->add($product);
             $product->addOrder($this);
         }
 
         return $this;
     }
 
-    public function removeProduct(Product $product): self
+    public function removeProduct(Product $product): static
     {
         if ($this->products->removeElement($product)) {
             $product->removeOrder($this);
         }
-
-        return $this;
-    }
-
-    public function getUser(): ?User
-    {
-        return $this->user;
-    }
-
-    public function setUser(?User $user): self
-    {
-        $this->user = $user;
 
         return $this;
     }
