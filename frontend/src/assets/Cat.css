@@ -1,0 +1,15 @@
+.card:hover .card-text {
+    display: flex !important;
+}
+
+.card {
+    border: none;
+    background-color: transparent;
+    transition: transform 0.3s;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    margin-bottom: 0% !important;
+}
