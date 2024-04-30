@@ -23,12 +23,12 @@ class Product
     private ?string $description = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $photo = null;
+    private ?string $imagePath = null;
 
     #[ORM\Column]
     private ?int $price = null;
 
-    #[ORM\ManyToMany(targetEntity: order::class, inversedBy: 'products')]
+    #[ORM\ManyToMany(targetEntity: Order::class, inversedBy: 'products')]
     private Collection $orders;
 
     #[ORM\ManyToOne(inversedBy: 'products')]
@@ -68,16 +68,14 @@ class Product
         return $this;
     }
 
-    public function getPhoto(): ?string
+    public function getImagePath(): ?string
     {
-        return $this->photo;
+        return $this->imagePath;
     }
 
-    public function setPhoto(string $photo): static
+    public function setImagePath(?string $imagePath): void
     {
-        $this->photo = $photo;
-
-        return $this;
+        $this->imagePath = $imagePath;
     }
 
     public function getPrice(): ?int
@@ -93,14 +91,14 @@ class Product
     }
 
     /**
-     * @return Collection<int, order>
+     * @return Collection<int, Order>
      */
     public function getOrders(): Collection
     {
         return $this->orders;
     }
 
-    public function addOrder(order $order): static
+    public function addOrder(Order $order): static
     {
         if (!$this->orders->contains($order)) {
             $this->orders->add($order);
@@ -109,7 +107,7 @@ class Product
         return $this;
     }
 
-    public function removeOrder(order $order): static
+    public function removeOrder(Order $order): static
     {
         $this->orders->removeElement($order);
 

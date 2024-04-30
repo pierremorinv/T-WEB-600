@@ -28,8 +28,9 @@ class UserCrudController extends AbstractCrudController
         return [
            TextField::new('firstname'),
            TextField::new('lastname'),
-           TextField::new('email')->onlyOnIndex(),
-
+           TextField::new('email'),
+           TextField::new('password'),
+           TextField::new('login'),
         ];
     }
 }
