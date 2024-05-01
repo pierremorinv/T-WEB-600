@@ -29,4 +29,18 @@ class UserController extends AbstractController
 
         return new JsonResponse(['status' => 'User created'], Response::HTTP_CREATED);
     }
+
+    #[Route('api/login', name: 'user_login', methods: ['POST'])]
+    public function login(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $data = json_decode($request->getContent(), true);
+
+        $user = $entityManager->getRepository(User::class)->findOneBy(['login' => $data['login']]);
+
+        if (!$user || $user->getPassword() !== $data['password']) {
+            return new JsonResponse(['error' => 'Login or password is invalid'], Response::HTTP_UNAUTHORIZED);
+        }
+
+        return new JsonResponse(['status' => 'User logged in'], Response::HTTP_OK);
+    }
 }

@@ -28,12 +28,10 @@ class Product
     #[ORM\Column]
     private ?int $price = null;
 
-    #[ORM\ManyToMany(targetEntity: order::class, inversedBy: 'products')]
+    #[ORM\ManyToMany(targetEntity: Order::class, inversedBy: 'products')]
     private Collection $orders;
-
-    #[ORM\ManyToOne(inversedBy: 'products')]
+    #[ORM\ManyToOne(targetEntity: Cart::class, inversedBy: 'products')]
     private ?Cart $cart = null;
-
     public function __construct()
     {
         $this->orders = new ArrayCollection();
@@ -93,14 +91,14 @@ class Product
     }
 
     /**
-     * @return Collection<int, order>
+     * @return Collection<int, Order>
      */
     public function getOrders(): Collection
     {
         return $this->orders;
     }
 
-    public function addOrder(order $order): static
+    public function addOrder(Order $order): static
     {
         if (!$this->orders->contains($order)) {
             $this->orders->add($order);
@@ -109,7 +107,7 @@ class Product
         return $this;
     }
 
-    public function removeOrder(order $order): static
+    public function removeOrder(Order $order): static
     {
         $this->orders->removeElement($order);
 
