@@ -30,10 +30,8 @@ class Product
 
     #[ORM\ManyToMany(targetEntity: Order::class, inversedBy: 'products')]
     private Collection $orders;
-
-    #[ORM\ManyToOne(inversedBy: 'products')]
+    #[ORM\ManyToOne(targetEntity: Cart::class, inversedBy: 'products')]
     private ?Cart $cart = null;
-
     public function __construct()
     {
         $this->orders = new ArrayCollection();
