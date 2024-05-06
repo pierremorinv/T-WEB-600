@@ -15,7 +15,9 @@ class Cart
     #[ORM\Column]
     private ?int $id = null;
 
+
     #[ORM\OneToMany(targetEntity: Product::class, mappedBy: 'cart')]
+
     private Collection $products;
 
     #[ORM\OneToOne(inversedBy: 'cart', cascade: ['persist', 'remove'])]

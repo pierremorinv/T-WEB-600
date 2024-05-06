@@ -23,7 +23,7 @@ class Product
     private ?string $description = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $photo = null;
+    private ?string $imagePath = null;
 
     #[ORM\Column]
     private ?int $price = null;
@@ -66,16 +66,14 @@ class Product
         return $this;
     }
 
-    public function getPhoto(): ?string
+    public function getImagePath(): ?string
     {
-        return $this->photo;
+        return $this->imagePath;
     }
 
-    public function setPhoto(string $photo): static
+    public function setImagePath(?string $imagePath): void
     {
-        $this->photo = $photo;
-
-        return $this;
+        $this->imagePath = $imagePath;
     }
 
     public function getPrice(): ?int
