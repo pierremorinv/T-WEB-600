@@ -42,4 +42,19 @@ class ProductController extends AbstractController implements ServiceSubscriberI
     {
         $this->entityManager = $entityManager;
     }
+
+    #[Route('api/product/{id}', name: 'app_product_id', methods: ['GET'])]  
+    public function GetProductById($id, SerializerInterface $serializer): Response
+    {
+        // Récupérer un produit par son ID
+        $product = $this->entityManager->getRepository(Product::class)->find($id);
+        
+        // Sérialiser le produit en format JSON
+        $jsonData = $serializer->serialize($product, 'json');
+        
+        // Créer une réponse JSON
+        $response = new JsonResponse($jsonData, Response::HTTP_OK, [], true);
+
+        return $response;
+    }
 }
