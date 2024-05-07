@@ -21,7 +21,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $email = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $roles = null;
+
+    /**
+     * @ORM\Column(type="json")
+     */
+    private array $roles = [];
+
 
     /**
      * @var string The hashed password
@@ -81,10 +86,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getRoles(): array
     {
-        return [$this->roles];
+        return $this->roles;
     }
 
-    public function setRoles(int $roles): static
+    public function setRoles(array $roles): self
     {
         $this->roles = $roles;
 

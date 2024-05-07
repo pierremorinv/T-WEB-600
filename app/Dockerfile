@@ -30,6 +30,7 @@ RUN composer install
 
 #RUN php bin/console assets:install --symlink
 
+
 RUN npm install
 RUN npm run build
 

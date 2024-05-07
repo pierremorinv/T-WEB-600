@@ -4,24 +4,28 @@ import { useNavigate } from "react-router-dom";
 
 export default function Login() {
   const [password, setPassword] = useState("");
-  const [login, setLogin] = useState("");
+  const [username, setUsername] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log(login, password);
-
+    console.log(username, password);
+    const token = localStorage.getItem("token");
     try {
       const response = await fetch("http://localhost:8000/api/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ login, password }),
+        body: JSON.stringify({ username, password }),
       });
       if (response.ok) {
         const data = await response.json();
+
         console.log("User logged in successfully", data);
+        localStorage.setItem("token", data.token);
+        console.log("token", data.token);
         navigate("/");
       } else {
         console.error("Error logging in user, status:", response.status);
@@ -64,8 +68,8 @@ export default function Login() {
                           name="login"
                           id="login"
                           placeholder="login"
-                          value={login}
-                          onChange={(e) => setLogin(e.target.value)}
+                          value={username}
+                          onChange={(e) => setUsername(e.target.value)}
                           required
                         />
                         <label htmlFor="login" className="form-label">
