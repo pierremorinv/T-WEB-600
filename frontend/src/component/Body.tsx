@@ -24,8 +24,8 @@ export default function Body() {
     }, []);
     return (
         <Container className='cont' style={{ paddingRight: '5rem', marginBottom: '5rem' }}>
-            {Product.map((product: BodyProductModel) => (
-                <Link to={`/produit/${product.id}`}>
+            {Product.map((product: BodyProductModel, index) => (
+                <Link key={index} to={`/produit/${product.id}`}>
                     <Row style={{ borderBottom: '1px solid #ccc', paddingTop: '4rem', paddingBottom: '4rem' }}>
                         <Col style={{ display: 'flex', justifyContent: 'center', flexDirection: 'column' }}>
                             <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem', color: 'black' }}>
