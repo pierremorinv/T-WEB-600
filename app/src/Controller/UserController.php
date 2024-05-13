@@ -56,4 +56,40 @@ class UserController extends AbstractController
 
         return new JsonResponse(['token' => $token], Response::HTTP_OK);
     }
+
+    #[Route("api/users", name: "user_info", methods: ["GET"])]
+    public function infoUser(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $data = json_decode($request->getContent(), true);
+        $user = $entityManager->getRepository(User::class)->findOneBy(["login" => $data["login"]]);
+
+        return new JsonResponse([
+            'login' => $user->getLogin(),
+            'firstname' => $user->getFirstname(),
+            'lastname' => $user->getLastname(),
+            'email' => $user->getEmail()
+        ], Response::HTTP_OK);
+    }
+
+    #[Route("api/users", name: "user_update", methods: ["PUT"])]
+    public function userUpdate(Request $request, EntityManagerInterface $entityManager): Response
+
+    {
+        $data = json_decode($request->getContent(), true);
+        $user = $entityManager->getRepository(User::class)->findOneBy(["login" => $data["login"]]);
+
+        $user->setFirstname($data["firstname"]);
+        $user->setLastname($data["lastname"]);
+        $user->setEmail($data["email"]);
+
+        $entityManager->persist($user);
+        $entityManager->flush();
+
+        return new JsonResponse([
+            'login' => $user->getLogin(),
+            'firstname' => $user->getFirstname(),
+            'lastname' => $user->getLastname(),
+            'email' => $user->getEmail()
+        ], Response::HTTP_OK);
+    }
 }

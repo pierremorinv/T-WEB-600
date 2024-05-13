@@ -32,5 +32,5 @@ security:
     - { path: ^/api/login, roles: PUBLIC_ACCESS }
     - { path: ^/api/register, roles: PUBLIC_ACCESS }
     - { path: ^/api/product, roles: PUBLIC_ACCESS }
-    - { path: ^/api/product/{id}, roles: PUBLIC_ACCESS }
+    - { path: ^/api/users, roles: IS_AUTHENTICATED_FULLY }
     - { path: ^/api/, roles: IS_AUTHENTICATED_FULLY }

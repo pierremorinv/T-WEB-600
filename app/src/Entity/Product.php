@@ -30,11 +30,41 @@ class Product
 
     #[ORM\ManyToMany(targetEntity: Order::class, inversedBy: 'products')]
     private Collection $orders;
-    #[ORM\ManyToOne(targetEntity: Cart::class, inversedBy: 'products')]
-    private ?Cart $cart = null;
+
+    #[ORM\ManyToMany(targetEntity: Cart::class, inversedBy: 'products')]
+    private Collection $carts;
+
     public function __construct()
     {
         $this->orders = new ArrayCollection();
+        $this->carts = new ArrayCollection();
+    }
+
+    /**
+     * @return Collection<int, Cart>
+     */
+    public function getCarts(): Collection
+    {
+        return $this->carts;
+    }
+
+    public function addCart(Cart $cart): static
+    {
+        if (!$this->carts->contains($cart)) {
+            $this->carts->add($cart);
+            $cart->addProduct($this); // Assurez-vous que la méthode addProduct existe dans la classe Cart
+        }
+
+        return $this;
+    }
+
+    public function removeCart(Cart $cart): static
+    {
+        if ($this->carts->removeElement($cart)) {
+            $cart->removeProduct($this); // Assurez-vous que la méthode removeProduct existe dans la classe Cart
+        }
+
+        return $this;
     }
 
     public function getId(): ?int
@@ -108,18 +138,6 @@ class Product
     public function removeOrder(Order $order): static
     {
         $this->orders->removeElement($order);
-
-        return $this;
-    }
-
-    public function getCart(): ?Cart
-    {
-        return $this->cart;
-    }
-
-    public function setCart(?Cart $cart): static
-    {
-        $this->cart = $cart;
 
         return $this;
     }
