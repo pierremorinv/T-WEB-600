@@ -6,6 +6,7 @@ services:
       dockerfile: app/Dockerfile
     volumes:
       - ./app:/var/www/html
+      - /var/www/html/vendor
     ports:
       - "8000:80" # Port pour accéder à l'API Symfony
 
