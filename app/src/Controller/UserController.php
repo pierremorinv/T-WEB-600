@@ -40,7 +40,7 @@ class UserController extends AbstractController
         $entityManager->persist($cart);
         $entityManager->persist($user);
         $entityManager->flush();
-
+    
         $token = $this->JWTManager->create($user);
 
         return new JsonResponse(['token' => $token], Response::HTTP_CREATED);

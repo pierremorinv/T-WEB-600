@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 class Product
@@ -14,24 +15,31 @@ class Product
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['product'])]
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['product'])]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Groups(['product'])]
     private ?string $description = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['product'])]
     private ?string $imagePath = null;
 
     #[ORM\Column]
+    #[Groups(['product'])]
     private ?int $price = null;
 
     #[ORM\ManyToMany(targetEntity: Order::class, inversedBy: 'products')]
+    #[Groups(['extended-product'])]
     private Collection $orders;
 
     #[ORM\ManyToMany(targetEntity: Cart::class, inversedBy: 'products')]
+    #[Groups(['extended-product'])]
     private Collection $carts;
 
     public function __construct()

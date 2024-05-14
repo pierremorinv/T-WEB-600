@@ -23,15 +23,18 @@ security:
         check_path: /api/login
         success_handler: lexik_jwt_authentication.handler.authentication_success
         failure_handler: lexik_jwt_authentication.handler.authentication_failure
+        username_path: login
+        password_path: password
     api:
       pattern: ^/api
       stateless: true
-    jwt: ~
+      jwt: ~
 
   access_control:
     - { path: ^/api/login, roles: PUBLIC_ACCESS }
     - { path: ^/api/register, roles: PUBLIC_ACCESS }
     - { path: ^/api/product, roles: PUBLIC_ACCESS }
     - { path: ^/api/product/, roles: PUBLIC_ACCESS }
+    - { path: ^/api/cart, roles: IS_AUTHENTICATED_FULLY }
     - { path: ^/api/users, roles: IS_AUTHENTICATED_FULLY }
     - { path: ^/api/, roles: IS_AUTHENTICATED_FULLY }
