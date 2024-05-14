@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Response;
+use App\Entity\Cart;
 
 class UserController extends AbstractController
 {
@@ -33,9 +34,13 @@ class UserController extends AbstractController
         $user->setEmail($data['email']);
         $user->setPassword($data['password']);
 
+        $cart = new Cart();
+        $user->setCart($cart);
+
+        $entityManager->persist($cart);
         $entityManager->persist($user);
         $entityManager->flush();
-
+    
         $token = $this->JWTManager->create($user);
 
         return new JsonResponse(['token' => $token], Response::HTTP_CREATED);

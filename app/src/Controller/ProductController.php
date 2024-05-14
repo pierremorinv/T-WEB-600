@@ -23,7 +23,7 @@ class ProductController extends AbstractController implements ServiceSubscriberI
         $products = $this->entityManager->getRepository(Product::class)->findAll();
         
         // Sérialiser les produits en format JSON
-        $jsonData = $serializer->serialize($products, 'json');
+        $jsonData = $serializer->serialize($products, 'json',  ['groups' => ['extended-product', 'product']]);
         
         // Créer une réponse JSON
         $response = new JsonResponse($jsonData, Response::HTTP_OK, [], true);
