@@ -26,7 +26,7 @@ export default function Login() {
         console.log("User logged in successfully", data);
         localStorage.setItem("token", data.token);
         console.log("token", data.token);
-        navigate("/");
+        navigate("/home");
       } else {
         console.error("Error logging in user, status:", response.status);
         const data = await response.json();
