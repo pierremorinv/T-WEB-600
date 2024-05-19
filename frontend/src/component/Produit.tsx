@@ -7,7 +7,6 @@ interface Product {
     price: number;
     description: string;
     imagePath: string;
-    // Autres propriétés du produit si nécessaire
 }
 
 interface Props {
@@ -18,6 +17,7 @@ interface Props {
 
 export default function Produit({ product }: Props) {
     const [quantity, setQuantity] = useState<number>(1);
+    const productId = "4";
 
     const handleIncrement = () => {
         setQuantity(prevQuantity => prevQuantity + 1);
@@ -26,6 +26,39 @@ export default function Produit({ product }: Props) {
     const handleDecrement = () => {
         setQuantity(prevQuantity => (prevQuantity > 1 ? prevQuantity - 1 : 1));
     };
+
+
+    const addToCart = async (productId: string) => {
+        const token = localStorage.getItem("token");
+        console.log('Token:', token);
+        const userId = localStorage.getItem("userId");
+
+        const requestOptions = {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                productId: productId,
+                userId: userId,
+            })
+        };
+        console.log('Product to be added to cart:', requestOptions.body);
+        try {
+            const response = await fetch('http://localhost:8000/api/carts/' + productId, requestOptions);
+            if (response.ok) {
+                // Afficher un message de succès ou effectuer d'autres actions
+                console.log('Product added to cart successfully');
+            } else {
+                // Gérer les erreurs si la requête n'a pas réussi
+                console.error('Failed to add product to cart');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    };
+
 
     return (
         <div className="container py-5">
@@ -46,7 +79,7 @@ export default function Produit({ product }: Props) {
                             style={{ maxWidth: "80px" }}
                         />
                         <button className="btn btn-primary" type="button" onClick={handleIncrement}>+</button>
-                        <button className="btn btn-primary" type="button">Add to Cart</button>
+                        <button className="btn btn-primary" type="button" onClick={() => addToCart(productId)}>Add to Cart</button>
                     </div>
                 </div>
             </div>
