@@ -42,7 +42,7 @@ export default function Header() {
                             </Form>
                             <div style={{ height: '3rem' }} />
                             <Nav className="justify-content-end flex-grow-1 pe-3">
-                                <Nav.Link href="login"> <BiLogIn />   Log In</Nav.Link>
+                                <Nav.Link href="/"> <BiLogIn />   Log In</Nav.Link>
                                 <Nav.Link href="/panier"> <LuShoppingBasket />  Shopping cart</Nav.Link>
                                 <NavDropdown title="Dropdown" id="offcanvasNavbarDropdown">
                                     <NavDropdown.Item href="#action3">Dropdown Item 1</NavDropdown.Item>
