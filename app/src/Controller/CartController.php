@@ -19,14 +19,25 @@ class CartController extends AbstractController
 {
     private $entityManager;
     private $tokenStorageInterface;
+    private $serializer;
+
+    public function __construct(
+        EntityManagerInterface $entityManager,
+        TokenStorageInterface $tokenStorageInterface,
+        SerializerInterface $serializer
+    ) {
+        $this->tokenStorageInterface = $tokenStorageInterface;
+        $this->entityManager = $entityManager;
+        $this->serializer = $serializer; // Assigner le serializer
+    }
 
     #[Route('api/cart', name: 'app_cart')]
-    public function GetAllCart(SerializerInterface $serializer): Response
+    public function GetAllCart(): Response
     {
         $token = $this->tokenStorageInterface->getToken();
         $userInterface = $token->getUser();
         $user = null;
-        
+
         if ($userInterface instanceof User) {
             $user = $userInterface;
         }
@@ -34,26 +45,58 @@ class CartController extends AbstractController
         $id = $user->getId();
         // Récupérer les produits depuis la base de données qui correspondent au panier de l'utilisateur
         $cart = $this->entityManager->getRepository(Cart::class)->findOneBy(['user' => $id]);
-        
+
         // Sérialiser les produits en format JSON
-        $jsonData = $serializer->serialize($cart, 'json',  ['groups' => ['extended-cart', 'cart', 'product', 'user']]);
-        
+        $jsonData = $this->serializer->serialize($cart, 'json', ['groups' => ['extended-cart', 'cart', 'product', 'user']]);
+
         // Créer une réponse JSON
         $response = new JsonResponse($jsonData, Response::HTTP_OK, [], true);
 
         return $response;
     }
-    
+
     public static function getSubscribedServices(): array
     {
         return [
             EntityManagerInterface::class,
         ];
     }
-    
-    public function __construct(EntityManagerInterface $entityManager, TokenStorageInterface $tokenStorageInterface, JWTTokenManagerInterface $jwtManager)
+
+    #[Route('api/carts/{productId}', name: 'app_cart_add_product', methods: ['POST'])]
+    public function addProductToCart(string $productId, Request $request): Response
     {
-        $this->tokenStorageInterface = $tokenStorageInterface;
-        $this->entityManager = $entityManager;
+        $productId = (int)$productId;
+        // Récupérer l'utilisateur actuellement authentifié
+        $user = $this->getUser();
+
+        // Vérifier si l'utilisateur est authentifié
+        if (!$user instanceof User) {
+            return new JsonResponse(['error' => 'User not authenticated'], Response::HTTP_UNAUTHORIZED);
+        }
+
+        // Récupérer le produit à partir de l'ID
+        $product = $this->entityManager->getRepository(Product::class)->find($productId);
+
+        // Vérifier si le produit existe
+        if (!$product) {
+            return new JsonResponse(['error' => 'Product not found'], Response::HTTP_NOT_FOUND);
+        }
+
+        // Créer un nouveau panier ou récupérer le panier existant de l'utilisateur
+        $cart = $user->getCart();
+        if (!$cart) {
+            $cart = new Cart();
+            $cart->setUser($user);
+            $this->entityManager->persist($cart);
+        }
+
+        // Ajouter le produit au panier
+        $cart->addProduct($product);
+        $this->entityManager->flush();
+
+        // Retourner une réponse JSON avec le contenu mis à jour du panier
+        $jsonData = $this->serializer->serialize($cart, 'json', ['groups' => ['extended-cart', 'cart', 'product', 'user']]);
+        return new JsonResponse($jsonData, Response::HTTP_OK, [], true);
     }
 }
+

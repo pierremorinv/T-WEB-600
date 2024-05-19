@@ -18,7 +18,7 @@ export default function Header() {
             <Navbar style={{ backgroundColor: '#E6E6DD' }} expand={false}>
                 <Container fluid>
 
-                    <Navbar.Brand href="/">
+                    <Navbar.Brand href="/home">
                         <Image src="../../public/logo.png" fluid className="img-fluid" style={{ maxWidth: '8rem' }} />
                     </Navbar.Brand>
                     <Navbar.Toggle aria-controls="offcanvasNavbar" />
@@ -43,7 +43,7 @@ export default function Header() {
                             <div style={{ height: '3rem' }} />
                             <Nav className="justify-content-end flex-grow-1 pe-3">
                                 <Nav.Link href="login"> <BiLogIn />   Log In</Nav.Link>
-                                <Nav.Link href="panier"> <LuShoppingBasket />  Shopping cart</Nav.Link>
+                                <Nav.Link href="/panier"> <LuShoppingBasket />  Shopping cart</Nav.Link>
                                 <NavDropdown title="Dropdown" id="offcanvasNavbarDropdown">
                                     <NavDropdown.Item href="#action3">Dropdown Item 1</NavDropdown.Item>
                                     <NavDropdown.Item href="#action4">Dropdown Item 2</NavDropdown.Item>
