@@ -28,7 +28,7 @@ export default function SignUp() {
         console.log("User registered successfully", data);
         localStorage.setItem("token", data.token);
         console.log("token", data.token);
-        navigate("/");
+        navigate("/home");
       } else {
         console.error("Error registering user, status:", response.status);
         const data = await response.json();
