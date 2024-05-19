@@ -17,7 +17,6 @@ interface Props {
 
 export default function Produit({ product }: Props) {
     const [quantity, setQuantity] = useState<number>(1);
-    const productId = "4";
 
     const handleIncrement = () => {
         setQuantity(prevQuantity => prevQuantity + 1);
@@ -76,7 +75,7 @@ export default function Produit({ product }: Props) {
                             style={{ maxWidth: "80px" }}
                         />
                         <button className="btn btn-primary" type="button" onClick={handleIncrement}>+</button>
-                        <button className="btn btn-primary" type="button" onClick={() => addToCart(productId)}>Add to Cart</button>
+                        <button className="btn btn-primary" type="button" onClick={() => addToCart(`${product.id}`)}>Add to Cart</button>
                     </div>
                 </div>
             </div>
