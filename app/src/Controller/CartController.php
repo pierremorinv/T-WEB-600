@@ -65,9 +65,9 @@ class CartController extends AbstractController
     #[Route('api/carts/{productId}', name: 'app_cart_add_product', methods: ['POST'])]
     public function addProductToCart(string $productId, Request $request): Response
     {
-        $productId = (int)$productId;
         // Récupérer l'utilisateur actuellement authentifié
-        $user = $this->getUser();
+        $token = $this->tokenStorageInterface->getToken();
+        $user = $token->getUser();
 
         // Vérifier si l'utilisateur est authentifié
         if (!$user instanceof User) {
@@ -86,7 +86,7 @@ class CartController extends AbstractController
         $cart = $user->getCart();
         if (!$cart) {
             $cart = new Cart();
-            $cart->setUser($user);
+            $cart->setUser($user); // Associer l'utilisateur au panier
             $this->entityManager->persist($cart);
         }
 
