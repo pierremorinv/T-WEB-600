@@ -30,8 +30,6 @@ export default function Produit({ product }: Props) {
 
     const addToCart = async (productId: string) => {
         const token = localStorage.getItem("token");
-        console.log('Token:', token);
-        const userId = localStorage.getItem("userId");
 
         const requestOptions = {
             method: 'POST',
@@ -41,7 +39,6 @@ export default function Produit({ product }: Props) {
             },
             body: JSON.stringify({
                 productId: productId,
-                userId: userId,
             })
         };
         console.log('Product to be added to cart:', requestOptions.body);
