@@ -72,20 +72,7 @@ export default function Panier() {
                     console.error('Failed to create payment session');
                 }
             });
-        // window.location.href = clientSecret;
 
-        // Create a new PaymentIntent with the client secret
-        // const result = await stripe.confirmCardPayment(clientSecret);
-
-        // if (result.error) {
-        //     // Show an error to your customer
-        //     alert(result.error.message);
-        // } else {
-        //     // The payment has been processed!
-        //     if (result.paymentIntent.status === "succeeded") {
-        //         alert("Payment succeeded!");
-        //     }
-        // }
     };
 
     const handleDelete = async (productId: number) => {

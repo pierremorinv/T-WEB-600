@@ -3,6 +3,7 @@
 namespace App\Controller;
  
 use App\Entity\User;
+use App\Entity\Order;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -78,6 +79,40 @@ class OrderController extends AbstractController
         } catch (\Exception $e) {
             return new JsonResponse(['error' => 'Failed to create payment intent: ' . $e->getMessage()], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
+    }
+
+    #[Route('api/cart/validate', name: 'api/cart/validate', methods: ['POST'])]
+    public function validateCart(Request $request)
+    {
+        $token = $this->tokenStorageInterface->getToken();
+        $user = $token->getUser();
+        if (!$user instanceof User) {
+            return new JsonResponse(['error' => 'User not found'], Response::HTTP_NOT_FOUND);
+        } else {
+            $user = $this->entityManager->getRepository(User::class)->find($user->getId());
+        }
+    
+        $cart = $user->getCart();
+    
+        // Create a new Order and associate the products with it
+        $order = new Order();
+        $order->setUser($user);
+        foreach ($cart->getProducts() as $product) {
+            $order->addProduct($product);
+        }
+    
+        // Clear the cart
+        foreach ($cart->getProducts() as $product) {
+            $cart->removeProduct($product);
+        }
+        
+    
+        // Persist the changes
+        $this->entityManager->persist($cart);
+        $this->entityManager->persist($order);
+        $this->entityManager->flush();
+    
+        return new JsonResponse(['message' => 'Cart validated and order created'], Response::HTTP_OK);
     }
         
 }
