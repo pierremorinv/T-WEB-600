@@ -4,47 +4,19 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit9448c4bd1154bf60d82025c5d7c7f277
+class ComposerStaticInit5c41e0863668f7814915d73505cec39a
 {
     public static $prefixLengthsPsr4 = array (
         'S' => 
         array (
-            'Symfony\\Contracts\\Service\\' => 26,
-            'Symfony\\Contracts\\EventDispatcher\\' => 34,
-            'Symfony\\Component\\Security\\Core\\' => 32,
-            'Symfony\\Component\\PasswordHasher\\' => 33,
-        ),
-        'P' => 
-        array (
-            'Psr\\EventDispatcher\\' => 20,
-            'Psr\\Container\\' => 14,
+            'Stripe\\' => 7,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Symfony\\Contracts\\Service\\' => 
+        'Stripe\\' => 
         array (
-            0 => __DIR__ . '/..' . '/symfony/service-contracts',
-        ),
-        'Symfony\\Contracts\\EventDispatcher\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/symfony/event-dispatcher-contracts',
-        ),
-        'Symfony\\Component\\Security\\Core\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/symfony/security-core',
-        ),
-        'Symfony\\Component\\PasswordHasher\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/symfony/password-hasher',
-        ),
-        'Psr\\EventDispatcher\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/psr/event-dispatcher/src',
-        ),
-        'Psr\\Container\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/psr/container/src',
+            0 => __DIR__ . '/..' . '/stripe/stripe-php/lib',
         ),
     );
 
@@ -55,9 +27,9 @@ class ComposerStaticInit9448c4bd1154bf60d82025c5d7c7f277
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit9448c4bd1154bf60d82025c5d7c7f277::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit9448c4bd1154bf60d82025c5d7c7f277::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit9448c4bd1154bf60d82025c5d7c7f277::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit5c41e0863668f7814915d73505cec39a::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit5c41e0863668f7814915d73505cec39a::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit5c41e0863668f7814915d73505cec39a::$classMap;
 
         }, null, ClassLoader::class);
     }
