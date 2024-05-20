@@ -38,4 +38,6 @@ security:
     - { path: ^/api/cart, roles: IS_AUTHENTICATED_FULLY }
     - { path: ^/api/carts, roles: IS_AUTHENTICATED_FULLY }    
     - { path: ^/api/users, roles: IS_AUTHENTICATED_FULLY }
+    - { path: ^/api/order, roles: IS_AUTHENTICATED_FULLY }  
+    - { path: ^/api/command, roles: IS_AUTHENTICATED_FULLY }  
     - { path: ^/api/, roles: IS_AUTHENTICATED_FULLY }

@@ -12,15 +12,18 @@ use Stripe\StripeClient;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Doctrine\ORM\EntityManagerInterface;
- 
+use Symfony\Component\Serializer\SerializerInterface;
 class OrderController extends AbstractController
 {
+    private $serializer;
     private $tokenStorageInterface;
     private $entityManager;
-    public function __construct(TokenStorageInterface $tokenStorageInterface, EntityManagerInterface $entityManager)
+    public function __construct(TokenStorageInterface $tokenStorageInterface, EntityManagerInterface $entityManager, SerializerInterface $serializerInterface)
     {
         $this->tokenStorageInterface = $tokenStorageInterface;
         $this->entityManager = $entityManager;
+        $this->serializer = $serializerInterface;
+        
     }
  
     #[Route('api/order/payment', name: 'api/order/payment', methods: ['POST'])]
@@ -114,5 +117,37 @@ class OrderController extends AbstractController
     
         return new JsonResponse(['message' => 'Cart validated and order created'], Response::HTTP_OK);
     }
+
+    #[Route('api/order', name: 'api/order', methods: ['GET'])]
+    public function getOrders(Request $request)
+    {
+        $token = $this->tokenStorageInterface->getToken();
+        $user = $token->getUser();
+        if (!$user instanceof User) {
+            return new JsonResponse(['error' => 'User not found'], Response::HTTP_NOT_FOUND);
+        } else {
+            $user = $this->entityManager->getRepository(User::class)->find($user->getId());
+        }
+    
+        $orders = $user->getOrders();
+        $jsonData = $this->serializer->serialize($orders, 'json', ['groups' => ['order', 'product']]);
+        return new JsonResponse($jsonData, Response::HTTP_OK, [], true);
+    }
         
+        // #[Route('api/order/{id}', name: 'api/order', methods: ['GET'])]
+        //     public function getOrder(Request $request, $id)
+        //     {
+        //         $token = $this->tokenStorageInterface->getToken();
+        //         $user = $token->getUser();
+        //         if (!$user instanceof User) {
+        //             return new JsonResponse(['error' => 'User not found'], Response::HTTP_NOT_FOUND);
+        //         } else {
+        //             $user = $this->entityManager->getRepository(User::class)->find($user->getId());
+        //         }
+            
+        //         $order = $this->entityManager->getRepository(Order::class)->find($id);
+            
+        //         $jsonData = $this->serializer->serialize($order, 'json', ['groups' => ['order', 'product']]);
+        //         return new JsonResponse($jsonData, Response::HTTP_OK, [], true);
+        // }
 }

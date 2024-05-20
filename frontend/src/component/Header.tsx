@@ -3,7 +3,6 @@ import {
     Navbar,
     Container,
     Nav,
-    NavDropdown,
     Offcanvas,
     Form,
     FormControl,
@@ -44,14 +43,8 @@ export default function Header() {
                             <Nav className="justify-content-end flex-grow-1 pe-3">
                                 <Nav.Link href="/"> <BiLogIn />   Log In</Nav.Link>
                                 <Nav.Link href="/panier"> <LuShoppingBasket />  Shopping cart</Nav.Link>
-                                <NavDropdown title="Dropdown" id="offcanvasNavbarDropdown">
-                                    <NavDropdown.Item href="#action3">Dropdown Item 1</NavDropdown.Item>
-                                    <NavDropdown.Item href="#action4">Dropdown Item 2</NavDropdown.Item>
-                                    <NavDropdown.Divider />
-                                    <NavDropdown.Item href="#action5">
-                                        Divided Item
-                                    </NavDropdown.Item>
-                                </NavDropdown>
+                                <Nav.Link href="/command"> <LuShoppingBasket />  Your command</Nav.Link>
+
                             </Nav>
                         </Offcanvas.Body>
                     </Navbar.Offcanvas>
