@@ -1,0 +1,109 @@
+# Boys' Finny Meals - E-Commerce Project
+ 
+## Overview
+Boys' Finny Meals is an e-commerce platform designed to sell computer components. The project includes a robust back-end API built with Symfony and a front-end application developed using React with TypeScript. The deployment is managed through Docker, ensuring a streamlined and consistent environment for development and production.
+ 
+## Table of Contents
+1. [Project Structure](#project-structure)
+2. [Back-End Setup](#back-end-setup)
+3. [Front-End Setup](#front-end-setup)
+4. [Docker Deployment](#docker-deployment)
+5. [API Endpoints](#api-endpoints)
+6. [Database Configuration](#database-configuration)
+7. [Payment Integration](#payment-integration)
+ 
+## Project Structure
+project-root/<br />
+├── app/ # Symfony back-end application<br />
+├── front-end/ # React front-end application<br />
+├── docker-compose.yml # Docker Compose configuration<br />
+├── Dockerfile # Dockerfile for building custom PHP server image<br />
+└── README.md # Project documentation<br />
+ 
+## Back-End Setup
+1. **Navigate to the app directory**:
+   ```bash
+   cd app/
+ 
+ 2. **Install dependencies**:
+ 
+    ```bash
+    composer install
+    ```
+ 
+2. **Start the Symfony server**:
+ 
+    ```bash
+    symfony server:start
+## Front-End Setup
+ 
+2. **Navigate to the front-end directory**:
+ 
+    ```bash
+    cd front-end/
+2. **Install dependencies**:
+ 
+    ```bash
+    npm install
+    ```
+3. **Start the React development server**:
+ 
+    ```bash
+    npm start
+ 
+## Docker Deployment
+1. **Build and run the Docker containers**:
+ 
+    ```bash
+    docker-compose up --build
+2. **Access the application**:
+    - API: http://localhost:8000
+    - Front-end: http://localhost:3000
+ 
+## API Endpoints
+### Users
+- Register a user: POST /api/register
+- Login: POST /api/login
+- Update user information: PUT /api/users (AUTHED)
+- Get current user information: GET /api/users (AUTHED)
+### Products
+- Retrieve list of products: GET /api/products
+- Retrieve product information: GET /api/products/{productId}
+- Add a product: POST /api/products (AUTHED)
+- Modify a product: PUT /api/products/{productId} (AUTHED)
+- Delete a product: DELETE /api/products/{productId} (AUTHED)
+### Shopping Cart
+- Add product to cart: POST /api/carts/{productId} (AUTHED)
+- Remove product from cart: DELETE /api/carts/{productId} (AUTHED)
+- Get cart state: GET /api/carts (AUTHED)
+- Validate cart: POST /api/carts/validate (AUTHED)
+### Orders
+- Get user orders: GET /api/orders (AUTHED)
+- Get order information: GET /api/orders/{orderId} (AUTHED)
+### Database Configuration
+- Database: PostgreSQL
+- Environment Variable: DATABASE_URL
+  ```bash
+    DATABASE_URL=postgresql://db_user:db_password@127.0.0.1:5432/db_name
+    ```
+## Payment Integration
+- Payment Processor: Stripe
+- Implementation:
+ 
+    1. Setup Stripe account and obtain API keys.
+    2. Integrate Stripe in the back-end for payment processing.
+    3. Ensure secure handling of payment information.
+ 
+## Development Environment
+- Start Symfony server for development:
+    ```bash
+    symfony server:start
+### Deployment
+- Services:<br />
+        - PHP server<br />
+        - Web server (Apache)<br />
+        - Database (PostgreSQL)
+- Container Orchestration: Docker Compose
+- Configuration Files:
+        - Dockerfile for PHP server image
+        - docker-compose.yml for service orchestration
