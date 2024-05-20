@@ -29,7 +29,7 @@ class OrderController extends AbstractController
  
         $stripe = new StripeClient($stripeSecretKey);
  
-        $YOUR_DOMAIN = 'http://localhost:8000';
+        $YOUR_DOMAIN = 'http://localhost:3000';
  
         // Récupérer le panier de l'utilisateur
         $token = $this->tokenStorageInterface->getToken();
