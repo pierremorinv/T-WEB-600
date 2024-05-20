@@ -22,7 +22,7 @@ project-root/<br />
  
 ## Back-End Setup
 1. **Navigate to the app directory**:
-   ```bash
+   ```
    cd app/
  
  2. **Install dependencies**:
