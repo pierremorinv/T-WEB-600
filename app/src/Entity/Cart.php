@@ -16,9 +16,11 @@ class Cart
     #[ORM\Column]
     private ?int $id = null;
 
+
     #[ORM\OneToOne(inversedBy: 'cart', cascade: ['persist', 'remove'])]
     #[ORM\JoinColumn(nullable: false)]
     #[Groups(['extended-cart'])]
+
     private ?User $user = null;
 
     #[ORM\ManyToMany(targetEntity: Product::class, mappedBy: 'carts')]
@@ -56,6 +58,7 @@ class Cart
 
     /**
      * @return Collection<int, Product>
+
      */
     public function getProducts(): Collection
     {

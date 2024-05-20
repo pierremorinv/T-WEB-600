@@ -36,6 +36,7 @@ class Product
 
     #[ORM\ManyToMany(targetEntity: Order::class, inversedBy: 'products')]
     #[Groups(['extended-product'])]
+
     private Collection $orders;
 
     #[ORM\ManyToMany(targetEntity: Cart::class, inversedBy: 'products')]
