@@ -49,32 +49,43 @@ export default function Panier() {
         // Wait for Stripe to load
         const stripe = await stripePromise;
 
+
         if (!stripe) {
             alert("Stripe n'a pas pu être chargé. Veuillez réessayer.");
             return;
         }
 
         // Fetch the client secret from your server
-        const response = await fetch("http://localhost:8000/api/order/payment", {
+        fetch("http://localhost:8000/api/order/payment", {
             method: "POST",
             headers: {
                 Authorization: `Bearer ${token}`,
             },
-        });
-        const { clientSecret } = await response.json();
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.session) {
+                    // Redirect the user to the Stripe Checkout session
+                    window.location.href = data.session;
+                } else {
+                    // Handle error
+                    console.error('Failed to create payment session');
+                }
+            });
+        // window.location.href = clientSecret;
 
         // Create a new PaymentIntent with the client secret
-        const result = await stripe.confirmCardPayment(clientSecret);
+        // const result = await stripe.confirmCardPayment(clientSecret);
 
-        if (result.error) {
-            // Show an error to your customer
-            alert(result.error.message);
-        } else {
-            // The payment has been processed!
-            if (result.paymentIntent.status === "succeeded") {
-                alert("Payment succeeded!");
-            }
-        }
+        // if (result.error) {
+        //     // Show an error to your customer
+        //     alert(result.error.message);
+        // } else {
+        //     // The payment has been processed!
+        //     if (result.paymentIntent.status === "succeeded") {
+        //         alert("Payment succeeded!");
+        //     }
+        // }
     };
 
     const handleDelete = async (productId: number) => {

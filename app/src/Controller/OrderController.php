@@ -2,6 +2,7 @@
  
 namespace App\Controller;
  
+use App\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -9,14 +10,16 @@ use Symfony\Component\Routing\Annotation\Route;
 use Stripe\StripeClient;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Doctrine\ORM\EntityManagerInterface;
  
 class OrderController extends AbstractController
 {
     private $tokenStorageInterface;
- 
-    public function __construct(TokenStorageInterface $tokenStorageInterface)
+    private $entityManager;
+    public function __construct(TokenStorageInterface $tokenStorageInterface, EntityManagerInterface $entityManager)
     {
         $this->tokenStorageInterface = $tokenStorageInterface;
+        $this->entityManager = $entityManager;
     }
  
     #[Route('api/order/payment', name: 'api/order/payment', methods: ['POST'])]
@@ -31,10 +34,17 @@ class OrderController extends AbstractController
         // Récupérer le panier de l'utilisateur
         $token = $this->tokenStorageInterface->getToken();
         $user = $token->getUser();
-        $cart = $this->$user->getCart();
+        if (!$user instanceof User) {
+            return new JsonResponse(['error' => 'User not found'], Response::HTTP_NOT_FOUND);
+        } else {
+            $user = $this->entityManager->getRepository(User::class)->find($user->getId());
+        }
+ 
+        $cart = $user->getCart();
  
         // Créer une ligne d'article pour chaque produit dans le panier
         $line_items = [];
+        $totalAmount = 0;
         foreach ($cart->getProducts() as $product) {
             $line_items[] = [
                 'price_data' => [
@@ -46,16 +56,28 @@ class OrderController extends AbstractController
                 ],
                 'quantity' => 1, // Remplacez ceci par la quantité réelle du produit dans le panier
             ];
+            $totalAmount += $product->getPrice() * 100;
         }
+       
  
-        $checkout_session = $stripe->checkout->sessions->create([
-            'payment_method_types' => ['card'],
-            'line_items' => $line_items,
-            'mode' => 'payment',
-            'success_url' => $YOUR_DOMAIN . '/success?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => $YOUR_DOMAIN . '/cancel',
-        ]);
- 
-        return new JsonResponse(['id' => $checkout_session->id]);
+        try {
+            $checkout_session = $stripe->checkout->sessions->create([
+                'payment_method_types' => ['card'],
+                'line_items' => $line_items,
+                'mode' => 'payment',
+                'success_url' => $YOUR_DOMAIN . '/success?session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => $YOUR_DOMAIN . '/cancel',
+            ]);
+        
+            if (!$checkout_session->id) {
+                throw new \Exception('Failed to create checkout session');
+            }
+        
+            
+            return new JsonResponse(['session'=> $checkout_session -> url ], Response::HTTP_OK);
+        } catch (\Exception $e) {
+            return new JsonResponse(['error' => 'Failed to create payment intent: ' . $e->getMessage()], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
+        
 }
