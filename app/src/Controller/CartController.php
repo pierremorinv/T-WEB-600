@@ -98,5 +98,46 @@ class CartController extends AbstractController
         $jsonData = $this->serializer->serialize($cart, 'json', ['groups' => ['extended-cart', 'cart', 'product', 'user']]);
         return new JsonResponse($jsonData, Response::HTTP_OK, [], true);
     }
+
+    #[Route('api/cart/{productId}', name: 'app_cart_remove_product', methods: ['DELETE'])]
+public function removeProductFromCart(string $productId): Response
+{
+    // Récupérer l'utilisateur actuellement authentifié
+    $token = $this->tokenStorageInterface->getToken();
+    $userInterface = $token->getUser();
+    $user = null;
+
+    if ($userInterface instanceof User) {
+        $user = $userInterface;
+    }
+
+    // Vérifier si l'utilisateur est authentifié
+    if (!$user instanceof User) {
+        return new JsonResponse(['error' => 'User not authenticated'], Response::HTTP_UNAUTHORIZED);
+    }
+
+    // Récupérer le produit à partir de l'ID
+    $product = $this->entityManager->getRepository(Product::class)->find($productId);
+
+    // Vérifier si le produit existe
+    if (!$product) {
+        return new JsonResponse(['error' => 'Product not found'], Response::HTTP_NOT_FOUND);
+    }
+
+    // Récupérer le panier de l'utilisateur
+    $cart = $user->getCart();
+    if (!$cart) {
+        return new JsonResponse(['error' => 'Cart not found'], Response::HTTP_NOT_FOUND);
+    }
+
+    // Retirer le produit du panier
+    $cart->removeProduct($product);
+    $this->entityManager->flush();
+
+    // Retourner une réponse JSON avec le contenu mis à jour du panier
+    $jsonData = $this->serializer->serialize($cart, 'json', ['groups' => ['extended-cart', 'cart', 'product', 'user']]);
+    return new JsonResponse($jsonData, Response::HTTP_OK, [], true);
+}
+
 }
 
